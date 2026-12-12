@@ -1,0 +1,27 @@
+# CI workflow template - move this file to .github/workflows/manifest.yml to activate.
+# It is kept here because the GitHub App used to open the PR lacks the workflows
+# permission (403 Resource not accessible by integration on .github/workflows/*).
+name: Asset manifest
+
+# Rejects: a stale manifest, or a new image/video without a confirmed
+# brand + alt (legacy unclassified assets are baselined, with reasons,
+# in manifest-exceptions.json - do not add new assets there).
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Manifest is up to date
+        run: python3 tools/generate_manifest.py --check
+      - name: Brand/alt classification enforced
+        run: python3 tools/validate_manifest.py

@@ -21,7 +21,7 @@
 | [`manifest-exceptions.json`](manifest-exceptions.json) | استثناءات موثّقة للأصول القديمة غير المصنّفة بعد — قائمة يجب أن تتقلص فقط |
 | [`tools/generate_manifest.py`](tools/generate_manifest.py) | توليد الفهرس (`--check` للتحقق من حداثته) |
 | [`tools/validate_manifest.py`](tools/validate_manifest.py) | التحقق من التصنيف والاستثناءات |
-| [`.github/workflows/manifest.yml`](.github/workflows/manifest.yml) | CI يرفض فهرسًا غير محدّث أو أصلًا جديدًا بلا براند/ALT |
+| [`tools/manifest.ci.yml`](tools/manifest.ci.yml) | قالب CI يرفض فهرسًا غير محدّث أو أصلًا جديدًا بلا براند/ALT — يُنقل إلى `.github/workflows/manifest.yml` لتفعيله (صلاحية workflows غير متاحة لتطبيق GitHub المستخدم في فتح الـPR) |
 
 ### قواعد التصنيف
 
