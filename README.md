@@ -1,15 +1,46 @@
-# Almusaileem Images
+# Almusaileem Images — مكتبة أصول المسيليم والعلامات المرتبطة
 
-مكتبة صور المسيليم للأصباغ والديكور لمواقع Blogger.
+مستودع الأصول المرئية وأدوات الويب المنشورة عبر GitHub Pages وروابط مباشرة لمواقع Blogger والحسابات الاجتماعية. الصور والفيديوهات مرفوعة ومنشورة فعليًا — لم يعد صحيحًا وصف «الصور لم تُرفع بعد» الذي كان في النسخة القديمة من هذا الملف.
 
-## التصنيفات
-- microcement/bathrooms
-- microcement/kitchens
-- microcement/floors
-- microcement/walls
-- stone-alternative
-- wood-alternative
-- marble-alternative
-- painting
+> **قاعدة ثابتة:** لا يُنقل أي ملف ولا يُحذف ولا يُعاد تسميته، حتى لا تنكسر الروابط المنشورة. التنظيم يكون بالفهرس والتصنيف، لا بتحريك الملفات.
 
-الصور لم تُرفع بعد. كل صورة تحتاج وصف ALT مطابقاً لمحتواها.
+## الواقع الحالي (حسب `manifest.json` المولّد آليًا)
+
+- **1913 أصلًا**: 1891 صورة و22 فيديو، بحجم إجمالي يقارب **393 MiB**.
+- الأصول موزعة بين الجذر ومجلدات كثيرة، وبعضها بأسماء رقمية؛ الجذر مزدحم، لكن إعادة الترتيب ممنوعة حفاظًا على الروابط.
+- رغم اسم المستودع، توجد أصول لعلامات مستقلة متعددة، منها: المسيليم (`almusaileem`)، المغاير (`almaghair`)، تجديد حمامات الكويت (`tajdeed-hamamat`)، صباغ الكويت (`sabbagh-kuwait`)، بديل الحجر (`stone-substitute`)، وخطابة الكويت (`alkhattaba`). **لا تُخلط البراندات**: كل أصل يُنسب لبراند واحد فقط عند وجود دليل صريح في مساره/اسمه، وإلا يبقى `unknown`.
+- تحت `docs/` توجد أدوات ويب ومراجع منشورة (12 أداة ومرجعًا يعرضها `docs/index.html`)، إضافة إلى صور داخل `docs/` تدخل في الفهرس كأي أصل آخر.
+
+## الفهرس الموحّد
+
+| الملف | الدور |
+|---|---|
+| [`manifest.json`](manifest.json) | فهرس مولّد آليًا لكل صورة/فيديو: `brand`، `path`، `alt`، `asset_type`، `actual_or_illustrative`، الأبعاد/المدة، الحجم، `usage`، والحالة (`ok` / `needs_alt` / `needs_alt_and_brand`) |
+| [`IMAGE-MANIFEST.md`](IMAGE-MANIFEST.md) | ملخص بشري مولّد من نفس البيانات (أعداد حسب البراند والحالة) |
+| [`manifest-overrides.json`](manifest-overrides.json) | المصدر الوحيد لتصنيف بشري مؤكد: ALT والبراند وطبيعة الأصل |
+| [`manifest-exceptions.json`](manifest-exceptions.json) | استثناءات موثّقة للأصول القديمة غير المصنّفة بعد — قائمة يجب أن تتقلص فقط |
+| [`tools/generate_manifest.py`](tools/generate_manifest.py) | توليد الفهرس (`--check` للتحقق من حداثته) |
+| [`tools/validate_manifest.py`](tools/validate_manifest.py) | التحقق من التصنيف والاستثناءات |
+| [`.github/workflows/manifest.yml`](.github/workflows/manifest.yml) | CI يرفض فهرسًا غير محدّث أو أصلًا جديدًا بلا براند/ALT |
+
+### قواعد التصنيف
+
+- **ALT لا يُختلق أبدًا.** يأتي فقط من `manifest-overrides.json` بعد تأكيد بشري؛ الأصل بلا ALT مؤكد يبقى `alt: ""` مع حالة `needs_alt`.
+- **البراند لا يُخمّن.** يُستنتج من رموز صريحة في المسار/الاسم (مثل `almaghair` أو `tajdeed_hamamat_kw`)، وعند الشك يبقى `unknown` مع `needs_brand`.
+- **`actual_or_illustrative`:** قيمة `actual` فقط لما يثبت أنه مشروع فعلي، و`illustrative` لما يصرّح اسمه أو تأكيد بشري بأنه توضيحي، وغير ذلك `unknown`. لا يُدّعى أن صورة مشروع فعلي دون إثبات.
+- الأصول القديمة غير المصنّفة مسجّلة في `manifest-exceptions.json` حتى لا ينكسر CI فورًا؛ **أي أصل جديد خارج الاستثناءات يجب أن يكون له براند معروف وALT مؤكد قبل الدمج**، وإلا فشل CI.
+
+### التوليد والتحقق محليًا
+
+```bash
+python3 tools/generate_manifest.py          # إعادة توليد manifest.json وIMAGE-MANIFEST.md
+python3 tools/generate_manifest.py --check  # فشل إن كان الفهرس المرفوع غير محدّث
+python3 tools/validate_manifest.py          # براند/ALT + حداثة الفهرس + سلامة الاستثناءات
+```
+
+عند إضافة أصل جديد: ضعه في مساره النهائي، أضف برانده وALT المؤكد في `manifest-overrides.json`، شغّل المولّد، ثم المتحقق، وارفعهما معًا في نفس الـPR.
+
+## ملاحظات تاريخية
+
+- الفهرس القديم (`IMAGE-MANIFEST.md` السابق و`image-manifest.csv`) كان يغطي 10 صور مايكروسمنت فقط ويقول إنها لم تُرفع؛ الواقع أن 3 منها فقط موجودة في المستودع، و7 مسارات مذكورة فيه غير موجودة. نُقل ALT المؤكد للصور الثلاث الموجودة إلى `manifest-overrides.json` (وهي رسوم توضيحية مولّدة، ليست مشاريع فعلية)، وبقي `image-manifest.csv` في مكانه دون حذف حفاظًا على أي رابط أو مرجع له.
+- التصنيفات القديمة (`microcement/...`، `stone-alternative`، `painting` وغيرها) ما زالت موجودة كمسارات، لكنها جزء صغير من المستودع الحالي؛ المرجع الشامل الآن هو `manifest.json`.
