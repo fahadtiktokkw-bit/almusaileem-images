@@ -1,0 +1,23 @@
+{
+  "_comment": "Human-curated classification overrides, keyed by repo-relative asset path. This is the ONLY source of alt text: never invent alt, and never mark an asset 'actual' unless it is confirmed to be a real project. Allowed brand values: almusaileem, almaghair, tajdeed-hamamat, sabbagh-kuwait, stone-substitute, microcement-kuwait, dar-wa-ikhtiyar, alkhattaba, marja-services. After editing, run: python3 tools/generate_manifest.py && python3 tools/validate_manifest.py. The 3 seeded entries come from the previous IMAGE-MANIFEST.md/image-manifest.csv (AI-generated illustrations); 7 other paths listed there do not exist in this repo.",
+  "assets": {
+    "microcement/bathrooms/bathroom-microcement.webp": {
+      "brand": "almusaileem",
+      "alt": "حمام مودرن بجدران وأرضية مايكروسمنت بلون بيج ودش زجاجي",
+      "actual_or_illustrative": "illustrative",
+      "usage": "web"
+    },
+    "microcement/bathrooms/microcement-basin.webp": {
+      "brand": "almusaileem",
+      "alt": "مغسلة دائرية بتشطيب مايكروسمنت رمادي في حمام عصري",
+      "actual_or_illustrative": "illustrative",
+      "usage": "web"
+    },
+    "microcement/bathrooms/shower-microcement.webp": {
+      "brand": "almusaileem",
+      "alt": "منطقة شاور بجدران مايكروسمنت فاتحة وزجاج شفاف",
+      "actual_or_illustrative": "illustrative",
+      "usage": "web"
+    }
+  }
+}
