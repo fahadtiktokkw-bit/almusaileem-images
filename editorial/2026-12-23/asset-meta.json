@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-23",
+  "assets": [
+    {
+      "file": "stone-door-20261223.webp",
+      "brand": "stone-substitute",
+      "alt": "باب خشبي مفتوح قرب جدار مكسو ببديل الحجر ومصد يحجز حركة الباب.",
+      "type": "illustrative"
+    },
+    {
+      "file": "painter-hook-20261223.webp",
+      "brand": "painterkwt",
+      "alt": "يد تمسك شريط تثبيت لاصق قرب أثر مستطيل على جدار مصبوغ فاتح.",
+      "type": "illustrative"
+    },
+    {
+      "file": "gypsum-laundry-20261223.webp",
+      "brand": "gypsum-board-kuwait",
+      "alt": "غرفة غسيل فيها غسالة ونشافة وفتحة صيانة وشبكة تهوية في سقف الجبس.",
+      "type": "illustrative"
+    }
+  ]
+}
